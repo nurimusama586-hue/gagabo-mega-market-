@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Gagabo Mega Market</title>
+<style>
+:root{--gold:#f4c542;--gold2:#ffe08a;--bg:#080808;--panel:#151515;--muted:#aaa;--line:#34302a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a2b08 0,#111 38%,#070707 78%);color:#f8f5eb;font-family:Arial,"Noto Sans Ethiopic",sans-serif}
+header{padding:28px 16px 22px;text-align:center;border-bottom:1px solid #4a3b17;background:linear-gradient(135deg,#090909,#201807)}
+.logo{font-size:clamp(28px,6vw,46px);font-weight:900;color:var(--gold);letter-spacing:1px;text-shadow:0 3px 20px #b98b18}
+header p{margin:8px 0 0;color:#eee;font-size:15px}.wrap{max-width:1100px;margin:auto;padding:18px}
+.notice{border:1px solid #6d5417;background:#1b1609;border-radius:14px;padding:13px;margin:18px 0;text-align:center;color:#ffe7a6}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input{flex:1;min-width:190px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #4a4538;border-radius:10px;background:#0d0d0d;color:#fff;font:inherit}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+button{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(135deg,var(--gold2),#c28b0c);color:#171105;font-weight:800;font-size:14px;cursor:pointer}
+button.secondary{background:#292929;color:#f7e6b4;border:1px solid #625027}button:disabled{opacity:.5;cursor:not-allowed}
+h2{color:var(--gold);font-size:22px;margin:24px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,#1b1b1b,#101010);border:1px solid #393126;border-radius:15px;overflow:hidden;box-shadow:0 8px 24px #0008}
+.card img{width:100%;height:210px;object-fit:cover;background:#222}.cardbody{padding:13px}.price{font-size:20px;color:var(--gold);font-weight:900}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;border:1px solid #725817;color:#ffe29a;padding:4px 8px;border-radius:20px;font-size:11px;margin-bottom:8px}
+.panel{background:#141414;border:1px solid #393126;border-radius:16px;padding:18px;margin:18px 0}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:#e9d69e;margin-bottom:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.preview{display:flex;gap:8px;flex-wrap:wrap}.preview img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid #766022}
+.hidden{display:none!important}.adminrow{border-top:1px solid #333;padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+footer{text-align:center;padding:28px 12px;color:#999;border-top:1px solid #302818;margin-top:30px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🛒 GAGABO MEGA MARKET</div><p>ሁሉም ነገር በአንድ ቦታ! • በቀላሉ ይግዙ • በነፃነት ይሽጡ</p></header>
+<main class="wrap">
+<div class="notice">✨ ምርት ለማስገባት 50 ብር ክፍያ • በሽያጭ ላይ 5% ኮሚሽን • ከአድሚን ፈቃድ በኋላ ብቻ ይታያል</div>
+<div class="toolbar"><input id="search" placeholder="ምርት ፈልግ..."><select id="category" style="max-width:210px"><option value="">ሁሉም ምድቦች</option><option>ልብስ</option><option>ጫማ</option><option>ስልክና ኤሌክትሮኒክስ</option><option>የቤት ዕቃ</option><option>ውበት</option><option>ምግብ</option><option>ሌላ</option></select><button onclick="showSeller()">ምርት አስገባ +</button></div>
+<h2>🛍️ የተፈቀዱ ምርቶች</h2><div id="products" class="grid"></div>
+<section id="seller" class="panel hidden"><h2>ምርት ማስገቢያ</h2>
+<p class="muted">እባክዎ ትክክለኛ መረጃ ያስገቡ። እስከ 4 ፎቶ ማከል ይችላሉ።</p>
+<form id="sellerForm"><div class="formgrid">
+<div><label>የሻጭ ስም</label><input name="seller" required></div><div><label>ስልክ ቁጥር</label><input name="phone" type="tel" required></div>
+<div><label>የምርት ስም</label><input name="name" required></div><div><label>ዋጋ (ብር)</label><input name="price" type="number" min="1" required></div>
+<div><label>ምድብ</label><select name="category" required><option value="">ምረጥ</option><option>ልብስ</option><option>ጫማ</option><option>ስልክና ኤሌክትሮኒክስ</option><option>የቤት ዕቃ</option><option>ውበት</option><option>ምግብ</option><option>ሌላ</option></select></div>
+<div><label>ፎቶዎች (እስከ 4)</label><input id="photos" type="file" accept="image/*" multiple></div>
+<div class="full"><label>የምርት መግለጫ</label><textarea name="description" rows="3"></textarea></div>
+<div class="full preview" id="preview"></div>
+<div class="full"><label><input type="checkbox" required style="width:auto"> 50 ብር የማስገቢያ ክፍያ እንዳለ ተረድቻለሁ።</label></div>
+</div><div class="actions"><button type="submit">ለአድሚን ላክ</button><button type="button" class="secondary" onclick="hideSeller()">ዝጋ</button></div></form>
+</section>
+<section class="panel"><h2>🔐 የአድሚን መቆጣጠሪያ</h2><p class="muted">የሚጠባበቁ ምርቶችን ለማየት የአድሚን ኮድ ያስገቡ።</p>
+<div class="toolbar"><input id="adminPass" type="password" placeholder="የአድሚን ኮድ"><button onclick="adminLogin()">ግባ</button></div><div id="adminPanel" class="hidden"><div id="pending"></div></div>
+</section>
+</main><footer>© Gagabo Mega Market • ጥራት ያለው ግብይት በአንድ ቦታ</footer>
+<script>
+/* SETUP: Add your Firebase web config and Cloudinary cloud name/upload preset before going live. */
+const FIREBASE_CONFIG = null; // Replace null with your Firebase web app config object.
+const CLOUDINARY_CLOUD_NAME = ""; // Example: your cloud name
+const CLOUDINARY_UPLOAD_PRESET = ""; // Use an unsigned upload preset with image-only restrictions.
+const ADMIN_CODE = "CHANGE_THIS_ADMIN_CODE"; // Change this. Do not treat a browser-only code as secure.
+const TELEGRAM_CONTACT = "https://t.me/"; // Add your shop Telegram username.
+let db = null, localMode = true, selectedFiles = [];
+const $ = id => document.getElementById(id);
+function readItems(){try{return JSON.parse(localStorage.getItem("gagabo_products")||"[]")}catch{return []}}
+function saveItems(items){localStorage.setItem("gagabo_products",JSON.stringify(items))}
+function showSeller(){$("seller").classList.remove("hidden");$("seller").scrollIntoView({behavior:"smooth"})}
+function hideSeller(){$("seller").classList.add("hidden")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=$("search").value.toLowerCase(), cat=$("category").value;
+ const items=readItems().filter(x=>x.approved && (!cat||x.category===cat) && (x.name+" "+x.description).toLowerCase().includes(q));
+ $("products").innerHTML=items.length?items.map(x=>`<article class="card"><img src="${x.images?.[0]||'https://placehold.co/600x400/111111/f4c542?text=Gagabo+Mega+Market'}" alt="${safe(x.name)}"><div class="cardbody"><span class="tag">${safe(x.category)}</span><div><b>${safe(x.name)}</b></div><p class="muted">${safe(x.description||"")}</p><div class="price">${Number(x.price).toLocaleString()} ብር</div><p class="muted">ሻጭ: ${safe(x.seller)}</p><button onclick="order('${safe(x.phone)}','${safe(x.name)}')">ሻጩን አግኝ</button></div></article>`).join(""):'<p class="muted">እስካሁን የተፈቀደ ምርት የለም።</p>';
+}
+function order(phone,name){const msg=encodeURIComponent("ሰላም፣ "+name+" ምርት ላይ ፍላጎት አለኝ።");window.open("https://wa.me/"+String(phone).replace(/\D/g,"")+"?text="+msg,"_blank")}
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);
+$("photos").addEventListener("change",e=>{selectedFiles=[...e.target.files].slice(0,4);$("preview").innerHTML="";selectedFiles.forEach(f=>{const img=document.createElement("img");img.src=URL.createObjectURL(f);$("preview").append(img)})});
+async function uploadImage(file){
+ if(!CLOUDINARY_CLOUD_NAME||!CLOUDINARY_UPLOAD_PRESET) return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+ const data=new FormData();data.append("file",file);data.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+ const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:data});
+ if(!res.ok) throw new Error("ፎቶ መጫን አልተሳካም");return (await res.json()).secure_url;
+}
+$("sellerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=e.submitter;btn.disabled=true;btn.textContent="በመላክ ላይ...";
+ try{const f=new FormData(e.target);const images=[];for(const file of selectedFiles) images.push(await uploadImage(file));
+ const item={id:Date.now().toString(),seller:f.get("seller"),phone:f.get("phone"),name:f.get("name"),price:Number(f.get("price")),category:f.get("category"),description:f.get("description"),images,approved:false,createdAt:new Date().toISOString()};
+ const items=readItems();items.unshift(item);saveItems(items);e.target.reset();selectedFiles=[];$("preview").innerHTML="";hideSeller();alert("ምርትዎ ለአድሚን ተልኳል። ከፈቀደ በኋላ ይታያል።");render();
+ }catch(err){alert(err.message||"ስህተት ተፈጥሯል")}finally{btn.disabled=false;btn.textContent="ለአድሚን ላክ"}
+});
+function adminLogin(){if($("adminPass").value!==ADMIN_CODE){alert("የአድሚን ኮድ ትክክል አይደለም");return}$("adminPanel").classList.remove("hidden");renderPending()}
+function renderPending(){const pending=readItems().filter(x=>!x.approved);$("pending").innerHTML=pending.length?pending.map(x=>`<div class="adminrow"><div><b>${safe(x.name)}</b><div class="muted">${safe(x.seller)} • ${x.price} ብር • ${x.images.length} ፎቶ</div></div><div class="actions"><button onclick="approve('${x.id}')">ፍቀድ</button><button class="secondary" onclick="removeItem('${x.id}')">ሰርዝ</button></div></div>`).join(""):'<p class="muted">የሚጠባበቅ ምርት የለም።</p>'}
+function approve(id){const a=readItems();const x=a.find(p=>p.id===id);if(x)x.approved=true;saveItems(a);render();renderPending()}
+function removeItem(id){saveItems(readItems().filter(x=>x.id!==id));render();renderPending()}
+render();
+</script>
+</body></html>
